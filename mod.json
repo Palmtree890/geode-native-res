@@ -1,0 +1,33 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "id": "palmtree.native-fullscreen",
+  "name": "Native Fullscreen (Wine/Proton/Hyprland)",
+  "version": "v1.0.0",
+  "developer": "palmtree",
+  "description": "Stops GD from changing the display mode under Wine, so fullscreen is always sharp and fills the screen",
+  "tags": ["offline", "bugfix"],
+  "early-load": true,
+  "incompatibilities": {
+    "alfakynz.linux-fullscreen-fix": {
+      "version": ">=0.0.0",
+      "breaking": false
+    }
+  },
+  "settings": {
+    "block-mode-changes": {
+      "type": "bool",
+      "default": true,
+      "name": "Block resolution changes",
+      "description": "Never let the game change the display resolution. Under Wine a resolution change is faked by upscaling, which is what makes the game grainy. Needs a restart."
+    },
+    "keep-fitted": {
+      "type": "bool",
+      "default": true,
+      "name": "Keep window fitted",
+      "description": "While in fullscreen, put the window back to exactly cover the monitor if anything (like the compositor) moves or resizes it."
+    }
+  }
+}
