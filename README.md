@@ -26,6 +26,11 @@ depending on which mode the game asks for.
 
 Both parts can be turned off in the mod's settings.
 
+**Windowed mode still works.** The mod only fixes fullscreen. To play in a window, turn
+**Windowed** on in GD's Settings → Graphics and the mod stays out of the way. Use GD's own
+setting for this, not your window manager's fullscreen key (like SUPER+F on Hyprland):
+GD's fullscreen claims the whole monitor, and GD will just switch it back on.
+
 ## Install
 
 ### 1. Install Geode (skip if you already have it)

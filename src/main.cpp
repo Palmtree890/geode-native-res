@@ -14,9 +14,12 @@
 //      success without changing anything. GLFW then reads back the current
 //      (native) mode and sizes the fullscreen window to it, so the game
 //      renders 1:1 at native resolution.
-//   2. While fullscreen, every ~second make sure the window exactly covers
+//   2. While GD is fullscreen, every ~second make sure the window exactly covers
 //      its monitor (the compositor can resize XWayland windows behind the
 //      game's back), and fix it on the main thread if it doesn't.
+//
+// Windowed mode is left alone: GD doesn't change the display mode there, and
+// the window fitting only runs while the GD window is actually fullscreen.
 
 #include <Geode/Geode.hpp>
 #include <Geode/modify/CCEGLView.hpp>
@@ -101,11 +104,6 @@ $on_mod(Loaded) {
 // 2. Keep the fullscreen window covering its monitor
 // ---------------------------------------------------------------------------
 
-static bool isFullscreenSetting() {
-    auto gm = GameManager::get();
-    return gm && !gm->getGameVariable(GameVar::WindowedMode);
-}
-
 static void fitWindowToMonitor(HWND hwnd) {
     HMONITOR monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTOPRIMARY);
     MONITORINFO info { sizeof(MONITORINFO) };
@@ -147,7 +145,9 @@ class $modify(NativeFullscreenView, CCEGLView) {
         frames = 0;
 
         if (!Mod::get()->getSettingValue<bool>("keep-fitted")) return;
-        if (!isFullscreenSetting()) return;
+        // Only touch the window while GD is really fullscreen. In windowed
+        // mode the mod stays out of the way completely.
+        if (!m_bIsFullscreen) return;
 
         HWND hwnd = WindowFromDC(wglGetCurrentDC());
         if (!hwnd || IsIconic(hwnd)) return;
