@@ -43,4 +43,4 @@ geode build -p win
 ## Note
 
 This mod was written with heavy help from an AI coding assistant, so it isn't submitted
-to the Geode index (which doesn't accept mostly AI-generated mods). Install it manually from Releases. (ye sorry im note learning c++ rn)
+to the Geode index (which doesn't accept mostly AI-generated mods). Install it manually from Releases. (yeah, sorry I do not know c++ so ai it is)
