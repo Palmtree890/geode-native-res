@@ -5,6 +5,9 @@ screen-filling when you play on Linux through Wine or Proton (tested on Fedora +
 
 ![logo](logo.png)
 
+![Geometry Dash running fullscreen at native 3440x1440 on an ultrawide under Proton with this mod](screenshots/fullscreen.png)
+*Fullscreen at native 3440x1440 on an ultrawide, through Proton on Hyprland.*
+
 ## The problem
 
 When Geometry Dash goes fullscreen it asks Windows to change the display resolution
@@ -25,11 +28,58 @@ Both parts can be turned off in the mod's settings.
 
 ## Install
 
-1. Download `palmtree.native-fullscreen.geode` from [Releases](../../releases).
-2. Put it in `Geometry Dash/geode/mods/`.
-3. Disable **Linux Fullscreen Fix** if you have it; the two mods fight over the window.
+### 1. Install Geode (skip if you already have it)
 
-Built for Geode 6.1.0, Geometry Dash 2.2091 (Windows build, run through Wine/Proton).
+Geode is the mod loader. Install it for the Windows version of Geometry Dash, which is what
+Steam runs through Proton: follow the Linux instructions at <https://geode-sdk.org/install>.
+When it works you'll see a **Geode** button in GD's main menu.
+
+### 2. Download the mod
+
+Grab `palmtree.native-fullscreen.geode` from the latest [release](../../releases/latest).
+
+### 3. Put it in your mods folder
+
+The folder is `geode/mods` inside your Geometry Dash install. To find it:
+Steam → right-click Geometry Dash → **Manage** → **Browse local files**, then open `geode/mods`.
+
+The default Steam location is:
+
+```
+~/.local/share/Steam/steamapps/common/Geometry Dash/geode/mods/
+```
+
+From a terminal:
+
+```sh
+cp ~/Downloads/palmtree.native-fullscreen.geode \
+   ~/.local/share/Steam/steamapps/common/"Geometry Dash"/geode/mods/
+```
+
+### 4. Turn off other fullscreen fixes
+
+If you have **Linux Fullscreen Fix** (alfakynz), disable it in Geode's mod list or move it out
+of the mods folder. Both mods resize the window and will fight each other.
+
+### 5. Launch and turn on fullscreen
+
+Start GD, go to **Settings → Graphics**, and make sure **Windowed** is off. Restart the game once.
+In Geode's mod list you should see **Native Fullscreen (Wine/Proton/Hyprland)** enabled.
+
+### Checking it works
+
+Open the newest log in `geode/logs/`. You should see a line like:
+
+```
+[Native Fullscreen (Wine/Proton/Hyprland)]: Blocked display mode change to 720x400 (staying at native resolution)
+```
+
+### Settings
+
+- **Block resolution changes** (on): the actual fix. Needs a restart after changing.
+- **Keep window fitted** (on): while fullscreen, snaps the window back to cover the monitor if the compositor moves or resizes it.
+
+Built for Geode 6.1.0 and Geometry Dash 2.2091 (the Windows build, run through Wine/Proton).
 
 ## Building
 
