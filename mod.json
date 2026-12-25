@@ -5,7 +5,7 @@
   },
   "id": "palmtree.native-fullscreen",
   "name": "Native Fullscreen (Wine/Proton/Hyprland)",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "developer": "palmtree",
   "description": "Stops GD from changing the display mode under Wine, so fullscreen is always sharp and fills the screen",
   "tags": ["offline", "bugfix"],
